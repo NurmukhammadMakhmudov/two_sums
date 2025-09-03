@@ -1,17 +1,38 @@
 package com.example;
 
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
+
+import java.util.Arrays;
+
 public class Main {
     public static void main(String[] args) {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        System.out.printf("Hello and welcome!");
+        Main main = new Main();
+        int[] arr = {1,2,5,6,7,8};
+        System.out.println(main.twoSums(arr, 20));;
+        System.out.println(main.twoSums(arr, 13));;
+    }
 
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            System.out.println("i = " + i);
+    private String twoSums(int[] arr, int target) {
+        for (int i = 0; i < arr.length; i++) {
+            int targetToFind = target - arr[i];
+            int secondArgument = arr[findSecondArgument(arr, targetToFind)];
+            if (arr[i] + secondArgument == target) {
+                return arr[i] +"+"+ secondArgument + "=" + target;
+            }
         }
+        return "cannot get sum with current array " + Arrays.toString(arr);
+    }
+    private int findSecondArgument(int[] arr, int targetToFind) {
+        int l  =0;
+        int r = arr.length - 1;
+
+        while (r != l + 1) {
+            int mid = (l + r) / 2;
+            if(arr[mid] > targetToFind) {
+                r = mid;
+            }
+            else
+                l = mid;
+        }
+        return l;
     }
 }
